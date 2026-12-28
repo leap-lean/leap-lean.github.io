@@ -55,6 +55,11 @@ let PART = 0;
 const partsOf = p => ["statement", "proof", "dag"].map(k => p.files[k]).find(Array.isArray) || null;
 const fileOf = (p, k) => { const f = p.files[k]; return Array.isArray(f) ? (f[PART] || f[0]).path : f; };
 const fileUrl = (p, k) => p.base + fileOf(p, k);
+// A proof split over many files lives in a folder (e.g. answer/); the page shows only the main file, so link the folder on GitHub.
+const SITE_REPO = "https://github.com/leap-lean/leap-lean.github.io";
+const leanDir = p => { const f = p.files.proof && fileOf(p, "proof"), i = f ? f.lastIndexOf("/") : -1; return i > 0 ? f.slice(0, i) : null; };
+const leanDirUrl = p => `${SITE_REPO}/tree/main/${p.base}${leanDir(p)}`;
+const leanDirBtn = p => leanDir(p) ? `<a class="btn" href="${esc(leanDirUrl(p))}" target="_blank" rel="noopener">${p.lean_files ? `All ${fmt(p.lean_files)} Lean files` : "All Lean files"} on GitHub ↗</a>` : "";
 const textCache = new Map();
 async function getText(p, k) {
   const u = fileUrl(p, k);
