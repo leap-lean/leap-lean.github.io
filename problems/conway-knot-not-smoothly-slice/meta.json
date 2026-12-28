@@ -1,0 +1,37 @@
+{
+  "subtitle": "resolving the last 11-crossing knot in smooth 4-dimensional concordance",
+  "collection": "Classic problems",
+  "number": null,
+  "variant": null,
+  "marks": "",
+  "featured": true,
+  "area": "Low-dimensional topology · Knot theory",
+  "loc": 2645000,
+  "dag_lemmas": 2444,
+  "credit": null,
+  "added": "2026-12",
+  "summary": "The 11-crossing Conway knot 11n34 is topologically slice and a positive mutant of a slice knot, yet bounds no smooth disk in B⁴. Piccirillo settled this half-century problem in 2020 by constructing a knot with diffeomorphic 0-trace and non-vanishing Rasmussen s-invariant.",
+  "problem": [
+    "Introduced by John Horton Conway in 1970, the 11-crossing Conway knot 11n34 is the smallest nontrivial knot with Alexander polynomial 1, making it topologically slice by Freedman's theorem. Moreover, it is a positive mutant of the smoothly slice Kinoshita–Teresaka knot, causing classical abelian, metabelian, and Heegaard Floer τ obstructions to vanish. Whether the Conway knot is smoothly slice remained open for fifty years as the sole unsettled knot of fewer than 13 crossings, until Lisa Piccirillo resolved it in 2020 (The Conway knot is not slice, Annals of Mathematics 191, [arXiv:1808.02923](https://arxiv.org/abs/1808.02923)). Piccirillo constructed an auxiliary knot K' whose 0-framed 4-manifold trace is diffeomorphic to that of the Conway knot, so that one knot is smoothly slice if and only if the other is, and proved s(K') = 2 ≠ 0 via Khovanov–Lee homology.", "Remarkably, Piccirillo solved the problem in less than a week while still a graduate student, later recalling, “I didn’t allow myself to work on it during the day, because I didn’t consider it to be real math. I thought it was, like, my homework.” Using LEAP, we formalize Piccirillo's theorem end-to-end from smooth and PL topology and Reidemeister theory through Bar-Natan's tangle Khovanov homology and Rasmussen's slice obstruction."
+  ],
+  "statement": "The Conway knot C (11n34, realized in ℝ³ as the 78-vertex piecewise-linear Markov closure of the 4-strand braid σ₁⁻¹σ₁⁻¹σ₂σ₁⁻¹σ₂σ₁⁻¹σ₃σ₂⁻¹σ₂⁻¹σ₃σ₃) is not smoothly slice: no smooth knot topologically ambient-isotopic to C in ℝ³ bounds a smoothly properly embedded 2-disk in ℝ³ × [0, ∞).",
+  "notes": [],
+  "links": [
+    {
+      "label": "arXiv:1808.02923",
+      "url": "https://arxiv.org/abs/1808.02923"
+    }
+  ],
+  "lean": {
+    "repo": "https://github.com/leap-lean/LEAP-CLI",
+    "root": "conway_knot_not_smoothly_slice"
+  },
+  "id": "conway-knot-not-smoothly-slice",
+  "title": "The Conway knot is not smoothly slice",
+  "files": {
+    "statement": "problem.lean",
+    "dag": "proof_graph.json.gz",
+    "proof": "answer/answer.lean",
+    "informal": "informal.md"
+  }
+}
