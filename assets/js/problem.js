@@ -41,8 +41,8 @@ async function renderLean(p) {
     lines.forEach((l, i) => { const m = l.match(/^(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([^\s(:{\[]+)/); if (m && !proofIndex.has(m[1])) proofIndex.set(m[1], i); });
     const opts = [...proofIndex.keys()].map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
     box.innerHTML = (stmt ? `<h4 class="lh">The statement</h4><pre class="lean">${hl(stmt, false)}</pre>` : "") +
-      (proof ? `<h4 class="lh">The verified proof <span>${fmt(lines.length)} lines · ${proofIndex.size} theorems · no sorry</span></h4>
-        <div class="proof-bar"><label class="mono" for="jump">Jump to</label><select id="jump"><option value="">a theorem…</option>${opts}</select><span class="sp"></span><a class="btn" href="${esc(fileUrl(p, "proof"))}" download>Download ${esc(fileOf(p, "proof").split("/").pop())}</a></div>
+      (proof ? `<h4 class="lh">The verified proof${leanDir(p) ? " · main file" : ""} <span>${fmt(lines.length)} lines · ${proofIndex.size} theorems · no sorry</span></h4>
+        <div class="proof-bar"><label class="mono" for="jump">Jump to</label><select id="jump"><option value="">a theorem…</option>${opts}</select><span class="sp"></span><a class="btn" href="${esc(fileUrl(p, "proof"))}" download>Download ${esc(fileOf(p, "proof").split("/").pop())}</a>${leanDirBtn(p)}</div>
         <div class="code-view" id="proofView"></div>` : "");
     if (proof) {
       const view = $("#proofView");
@@ -542,6 +542,7 @@ function renderProblemPage(p) {
       <dt>Added</dt><dd>${esc(p.added || "—")}</dd></dl>
     ${(p.links || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
     ${p.files.proof ? `<a class="btn" href="${esc(fileUrl(p, "proof"))}" download>Download the Lean proof</a>` : ""}
+    ${leanDirBtn(p)}
     ${p.files.statement ? `<a class="btn" href="${esc(fileUrl(p, "statement"))}" target="_blank" rel="noopener">Lean statement ↗</a>` : ""}`;
   renderParts(p); renderInformal(p); renderLean(p);
   $("#xstats").textContent = "Loading proof DAG…";

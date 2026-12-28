@@ -116,6 +116,10 @@ It warns if a copied file appears to contain a local path.
 - Any entry in `files` can be left out. The page then shows a "will be published
   here" note for that tab, and a problem without a `dag` file shows a generated
   sample DAG that is marked as sample data.
+- If the proof is split over many files, put them in a folder (e.g. `answer/`)
+  and point `files.proof` at the main one. The Lean tab shows that file and adds
+  an "All Lean files on GitHub" button linking to the folder. Set
+  `"lean_files": <count>` to show the number on the button.
 
 ### 3. Check it
 
